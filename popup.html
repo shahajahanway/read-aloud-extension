@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read Aloud</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🔊 Read Aloud</h1>
+      <span id="status-badge" class="badge badge-idle">Idle</span>
+    </header>
+
+    <p id="status-message" class="status-message">
+      Select text on any page and press Play, or use Alt+Shift+R.
+    </p>
+
+    <div class="controls">
+      <button id="play-btn" class="btn btn-primary" title="Read selected text">▶ Play</button>
+      <button id="pause-btn" class="btn" disabled>⏸ Pause</button>
+      <button id="resume-btn" class="btn" disabled>⏯ Resume</button>
+      <button id="stop-btn" class="btn btn-danger" disabled>⏹ Stop</button>
+    </div>
+
+    <div class="setting-group">
+      <label for="voice-select">Voice</label>
+      <select id="voice-select">
+        <option value="auto">Auto-detect (English / Hindi / Hinglish)</option>
+      </select>
+    </div>
+
+    <div class="setting-group">
+      <div class="label-row">
+        <label for="rate-slider">Speed</label>
+        <span id="rate-value">1.0x</span>
+      </div>
+      <input id="rate-slider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+    </div>
+
+    <div class="setting-group">
+      <div class="label-row">
+        <label for="pitch-slider">Pitch</label>
+        <span id="pitch-value">1.0</span>
+      </div>
+      <input id="pitch-slider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+    </div>
+
+    <footer class="footer">
+      Shortcuts: <kbd>Alt+Shift+R</kbd> Read · <kbd>Alt+Shift+S</kbd> Stop
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
